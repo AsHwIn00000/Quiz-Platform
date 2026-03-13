@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>QuizMaster Pro</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a, #020617);
+            min-height: 100vh;
+            color: white;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: rgba(2, 6, 23, 0.9);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #0ea5e9;
+            box-shadow: 0 0 20px rgba(14, 165, 233, 0.4);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #38bdf8;
+            text-shadow: 0 0 10px #38bdf8;
+        }
+
+        .menu span {
+            margin-left: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: 0.25s;
+        }
+
+        .menu span:hover {
+            background: #0ea5e9;
+            color: #020617;
+        }
+
+        /* MAIN */
+
+        .main {
+            display: flex;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+        }
+
+        /* SECTION */
+
+        .section {
+            background: rgba(15, 23, 42, 0.7);
+            padding: 35px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            box-shadow: 0 0 20px rgba(14, 165, 233, 0.2);
+            backdrop-filter: blur(10px);
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section button {
+            display: block;
+            margin: 15px auto;
+        }
+
+        /* CARD */
+
+        .card {
+            background:rgba(2,6,23,0.8);
+            border-radius: 12px;
+            padding: 22px;
+            margin: 14px 0;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.6);
+        }
+
+        /* GRID */
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+        }
+
+        /* INPUT */
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #0ea5e9;
+            margin-bottom: 12px;
+            background: #020617;
+            color: white;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            box-shadow: 0 0 10px #0ea5e9;
+        }
+
+        /* BUTTON */
+
+        button {
+            background: #0ea5e9;
+            border: none;
+            color: #020617;
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 6px 0;
+            font-weight: 600;
+            transition: 0.25s;
+        }
+
+        button:hover {
+            background: #38bdf8;
+            transform: scale(1.05);
+            box-shadow: 0 0 12px #38bdf8;
+        }
+
+        /* OPTIONS */
+
+        .option {
+            border: 1px solid #0ea5e9;
+            padding: 14px;
+            border-radius: 8px;
+            margin: 8px 0;
+            cursor: pointer;
+            transition: 0.2s;
+            background: #020617;
+        }
+
+        .option:hover {
+            background: #0f172a;
+        }
+
+        .option.selected {
+            background: #0ea5e9;
+            color: #020617;
+            box-shadow: 0 0 10px #38bdf8;
+        }
+
+        /* TIMER */
+
+        .timer {
+            text-align: right;
+            font-weight: 600;
+            color: #38bdf8;
+            text-shadow: 0 0 8px #38bdf8;
+            margin-bottom: 12px;
+        }
+
+        /* TABLE */
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 18px;
+            background: rgba(2, 6, 23, 0.7);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            border-bottom: 1px solid rgba(56, 189, 248, 0.3);
+            text-align: left;
+        }
+
+        th {
+            background: #0ea5e9;
+            color: #020617;
+        }
+
+        tr:hover {
+            background: rgba(14, 165, 233, 0.1);
+        }
+
+        /* LEADERBOARD COLORS */
+
+        .rank1 {
+            color: #facc15;
+            font-weight: 700;
+        }
+
+        .rank2 {
+            color: #cbd5f5;
+            font-weight: 700;
+        }
+
+        .rank3 {
+            color: #f97316;
+            font-weight: 700;
+        }
+    </style>
+
+
+</head>
+
+<body>
+
+
+    <div class="navbar">
+        <div class="title" align="center">QuizMaster</div>
+        <div class="menu" id="navMenu"></div>
+    </div>
+
+    <div class="main">
+        <div class="container">
+            <div id="app"></div>
+        </div>
+    </div>
+
+    <script>
+
+        let user = null
+        let quiz = null
+        let answers = []
+        let time = 30
+        let timer
+        let questions = []
+        let currentQuestion = 0
+        function renderMenu() {
+
+            if (!user) {
+                document.getElementById("navMenu").innerHTML = ""
+                return
+            }
+
+            if (user.role === "teacher") {
+
+                document.getElementById("navMenu").innerHTML = `
+<span onclick="dashboard()">Dashboard</span>
+<span onclick="teacherPanel()">Teacher Panel</span>
+<span onclick="showStudents()">Students</span>
+<span onclick="logout()">Logout</span>
+`
+
+            } else {
+
+                document.getElementById("navMenu").innerHTML = `
+<span onclick="dashboard()">Dashboard</span>
+<span onclick="studentPanel()">Quizzes</span>
+<span onclick="logout()">Logout</span>
+`
+
+            }
+
+        }
+        function logout() {
+            user = null
+            renderMenu()
+            loadHome()
+        }
+
+        function dashboard() {
+
+            document.getElementById("app").innerHTML = `
+
+<div class="section">
+
+<h1>Welcome ${user.name}</h1>
+<p>Role : ${user.role}</p>
+</div>
+`
+        }
+        /* LOGIN */
+
+        async function login() {
+            const name = document.getElementById("name").value
+            const email = document.getElementById("email").value
+            const password = document.getElementById("password").value
+            const role = document.getElementById("role").value
+            if (!name || !email || !password) {
+                alert("Fill all fields")
+                return
+            }
+            const res = await fetch("http://localhost:3000/login", {
+
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+
+                body: JSON.stringify({
+                    name,
+                    email,
+                    password,
+                    role
+                })
+
+            })
+
+            const data = await res.json()
+
+            localStorage.setItem("user", JSON.stringify(data))
+
+            user = data
+
+            renderMenu()
+
+            if (user.role === "teacher")
+                teacherPanel()
+            else
+                studentPanel()
+
+        }
+
+
+        async function loadHome() {
+
+            document.getElementById("app").innerHTML = `
+
+<div class="section">
+<h2 align="center">Login</h2>
+<br>
+<input id="name" placeholder="Enter Name">
+<input id="email" placeholder="Enter Email">
+<input id="password" type="password" placeholder="Enter Password">
+<select id="role">
+<option value="student">Student</option>
+<option value="teacher">Teacher</option>
+</select>
+<button onclick="login()">Login</button>
+</div>
+
+`
+        }
+
+        async function registerUser() {
+
+            const name = document.getElementById("name").value
+            const role = document.getElementById("role").value
+
+            if (!name) {
+                alert("Enter name")
+                return
+            }
+
+            const res = await fetch("http://localhost:3000/register", {
+
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ name, role })
+
+            })
+
+            user = await res.json()
+
+            renderMenu()
+
+            if (role == "teacher")
+                teacherPanel()
+            else
+                studentPanel()
+
+        }
+
+        /* STUDENT */
+
+        async function studentPanel() {
+
+            const res = await fetch("http://localhost:3000/quiz")
+            const quizzes = await res.json()
+
+            let html = `<div class="section"><h2>Available Quizzes</h2><div class="grid">`
+
+            quizzes.forEach(q => {
+                html += `<div class="card" onclick="startQuiz('${q._id}')">
+<h3>${q.title}</h3>
+<p>Click to start quiz</p>
+</div>`
+            })
+
+            html += `</div></div>`
+
+            document.getElementById("app").innerHTML = html
+
+        }
+        async function startQuiz(id) {
+
+            time = 30
+            answers = []
+            currentQuestion = 0
+
+            const res = await fetch("http://localhost:3000/quiz")
+            const quizzes = await res.json()
+
+            quiz = quizzes.find(q => q._id === id)
+
+            showQuestion()
+            startTimer()
+        }
+        function startTimer() {
+
+            timer = setInterval(() => {
+
+                time--
+
+                document.getElementById("timer").innerText = "Time: " + time
+
+                if (time <= 0) {
+                    clearInterval(timer)
+                    submitQuiz()
+                }
+
+            }, 1000)
+
+        }
+        function showQuestion() {
+
+            const q = quiz.questions[currentQuestion]
+
+            let html = `
+    <div class="section">
+
+    <div class="timer" id="timer">Time: ${time}</div>
+
+    <h3>Question ${currentQuestion + 1} / ${quiz.questions.length}</h3>
+    <h3>${q.question}</h3>
+    `
+
+            q.options.forEach(opt => {
+
+                let selected = answers[currentQuestion] === opt ? "selected" : ""
+
+                html += `
+        <div class="option ${selected}" 
+        onclick="selectAnswer('${opt}', this)">
+        ${opt}
+        </div>
+        `
+            })
+
+            html += `
+    <button onclick="nextQuestion()">Next</button>
+    </div>
+    `
+
+            document.getElementById("app").innerHTML = html
+        }
+        function selectAnswer(ans, el) {
+
+            answers[currentQuestion] = ans
+
+            document.querySelectorAll(".option").forEach(o => {
+                o.classList.remove("selected")
+            })
+
+            event.target.classList.add("selected")
+
+        }
+        function nextQuestion() {
+
+            if (answers[currentQuestion] === undefined) {
+                alert("Please select an answer")
+                return
+            }
+
+            currentQuestion++
+
+            if (currentQuestion < quiz.questions.length) {
+
+                time = 30
+                showQuestion()
+
+            } else {
+
+                submitQuiz()
+
+            }
+
+        }
+        async function submitQuiz() {
+
+            clearInterval(timer)
+
+            const res = await fetch(`http://localhost:3000/quiz/${quiz._id}/submit`, {
+
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+
+                body: JSON.stringify({
+                    answers,
+                    name: user.name
+                })
+
+            })
+
+            const data = await res.json()
+
+            let html = `
+
+<div class="section">
+
+<h2>Your Score</h2>
+<h1>${data.score} / ${data.total}</h1>
+
+<h3>Answer Review</h3>
+
+`
+
+            quiz.questions.forEach((q, i) => {
+
+                let correct = answers[i] === q.answer
+
+                html += `
+
+<div class="card">
+
+<p><b>${q.question}</b></p>
+
+<p>Your Answer : ${answers[i] || "Not Answered"}</p>
+
+<p>Correct Answer : ${q.answer}</p>
+
+<p style="color:${correct ? "green" : "red"}">
+${correct ? "✔ Correct" : "✘ Wrong"}
+</p>
+
+</div>
+
+`
+
+            })
+
+            html += `
+
+<button onclick="showLeaderboard()">View Leaderboard</button>
+
+</div>
+
+`
+
+            document.getElementById("app").innerHTML = html
+        }
+
+        /* LEADERBOARD */
+
+        async function showLeaderboard(id) {
+
+            const quizId = id || quiz._id
+
+            const res = await fetch(`http://localhost:3000/quiz/${quizId}/leaderboard`)
+            const data = await res.json()
+
+            let html = `<div class="section"><h2>Leaderboard</h2>
+
+<table>
+<tr>
+<th>Rank</th>
+<th>Name</th>
+<th>Score</th>
+</tr>
+`
+
+            data.forEach((r, i) => {
+
+                let rankClass = ""
+
+                if (i == 0) rankClass = "rank1"
+                if (i == 1) rankClass = "rank2"
+                if (i == 2) rankClass = "rank3"
+
+                html += `
+<tr class="${rankClass}">
+<td>${i + 1}</td>
+<td>${r.name}</td>
+<td>${r.score}</td>
+</tr>
+`
+
+            })
+
+            html += `</table></div>`
+
+            document.getElementById("app").innerHTML = html
+
+        }
+
+        /* TEACHER */
+
+        async function teacherPanel() {
+
+            const res = await fetch("http://localhost:3000/quiz")
+            const quizzes = await res.json()
+
+            let html = `<div class="section">
+
+<h2>Teacher Dashboard</h2>
+
+<button onclick="createQuizForm()">Create Quiz</button>
+
+`
+
+            quizzes.forEach(q => {
+
+                let attempts = q.submissions.length
+
+                let avg = 0
+                let high = 0
+
+                if (attempts > 0) {
+
+                    let total = q.submissions.reduce((a, b) => a + b.score, 0)
+
+                    avg = (total / attempts).toFixed(2)
+
+                    high = Math.max(...q.submissions.map(s => s.score))
+
+                }
+
+                html += `
+
+<div class="card">
+
+<h3>${q.title}</h3>
+
+<p>Attempts : ${attempts}</p>
+<p>Average Score : ${avg}</p>
+<p>Highest Score : ${high}</p>
+
+<button onclick="editQuiz('${q._id}')">Edit</button>
+<button onclick="deleteQuiz('${q._id}')">Delete</button>
+<button onclick="showLeaderboard('${q._id}')">Leaderboard</button>
+
+</div>
+
+`
+
+            })
+
+            html += `</div>`
+
+            document.getElementById("app").innerHTML = html
+
+        }
+
+        function createQuizForm() {
+
+            questions = []
+
+            document.getElementById("app").innerHTML = `
+
+<div class="section">
+
+<h2>Create Quiz</h2>
+
+<input id="title" placeholder="Quiz Title">
+
+<h3>Add Question</h3>
+
+<input id="question" placeholder="Question">
+<input id="opt1" placeholder="Option 1">
+<input id="opt2" placeholder="Option 2">
+<input id="opt3" placeholder="Option 3">
+<input id="opt4" placeholder="Option 4">
+<input id="answer" placeholder="Correct Answer">
+
+<button onclick="addQuestion()">Add Question</button>
+
+<div id="questionList"></div>
+
+<button onclick="saveQuiz()">Save Quiz</button>
+
+</div>
+
+`
+        }
+
+        function addQuestion() {
+
+            const q = document.getElementById("question").value
+            const o1 = document.getElementById("opt1").value
+            const o2 = document.getElementById("opt2").value
+            const o3 = document.getElementById("opt3").value
+            const o4 = document.getElementById("opt4").value
+            const ans = document.getElementById("answer").value
+
+            questions.push({
+                question: q,
+                options: [o1, o2, o3, o4],
+                answer: ans
+            })
+
+            renderQuestions()
+
+        }
+
+        function renderQuestions() {
+
+            let html = ""
+
+            questions.forEach((q, i) => {
+                html += `<p>${i + 1}. ${q.question}</p>`
+            })
+
+            document.getElementById("questionList").innerHTML = html
+
+        }
+
+        async function saveQuiz() {
+
+            const title = document.getElementById("title").value
+
+            await fetch("http://localhost:3000/quiz", {
+
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ title, questions })
+
+            })
+
+            alert("Quiz Created")
+
+            teacherPanel()
+
+        }
+
+        async function deleteQuiz(id) {
+
+            await fetch(`http://localhost:3000/quiz/${id}`, { method: "DELETE" })
+
+            teacherPanel()
+
+        }
+
+        async function editQuiz(id) {
+
+            const res = await fetch("http://localhost:3000/quiz")
+            const quizzes = await res.json()
+
+            const q = quizzes.find(q => q._id === id)
+
+            questions = q.questions
+
+            document.getElementById("app").innerHTML = `
+
+<div class="section">
+
+<h2>Edit Quiz</h2>
+
+<input id="title" value="${q.title}">
+
+<h3>Add Question</h3>
+
+<input id="question" placeholder="Question">
+<input id="opt1" placeholder="Option 1">
+<input id="opt2" placeholder="Option 2">
+<input id="opt3" placeholder="Option 3">
+<input id="opt4" placeholder="Option 4">
+<input id="answer" placeholder="Correct Answer">
+
+<button onclick="addQuestion()">Add Question</button>
+
+<div id="questionList"></div>
+
+<button onclick="updateQuiz('${id}')">Update Quiz</button>
+
+</div>
+
+`
+
+            renderQuestions()
+
+        }
+
+        async function updateQuiz(id) {
+
+            const title = document.getElementById("title").value
+
+            await fetch(`http://localhost:3000/quiz/${id}`, {
+
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ title, questions })
+
+            })
+
+            alert("Quiz Updated")
+
+            teacherPanel()
+
+        }
+        async function showStudents() {
+
+            const res = await fetch("http://localhost:3000/users")
+            const students = await res.json()
+
+            let html = `
+    <div class="section">
+    <h2>Students List</h2>
+    <table>
+    <tr>
+    <th>Name</th>
+    <th>Email</th>
+    </tr>
+    `
+            students.forEach(s => {
+
+                html += `
+        <tr>
+        <td>${s.name}</td>
+        <td>${s.email}</td>
+        </tr>
+        `
+            })
+
+            html += `
+    </table>
+    </div>
+    `
+            document.getElementById("app").innerHTML = html
+        }
+
+        loadHome()
+    </script>
+</body>
+
+</html>
